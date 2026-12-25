@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/Cards";
 import JsonLd from "@/components/JsonLd";
 import { CtaBand, PageHero, SectionHead } from "@/components/Sections";
-import { getProduct } from "@/lib/data";
+import { getProducts } from "@/lib/catalogue";
 import { getGuide, guides } from "@/lib/guides";
 import { abs, breadcrumbLd, orgId, pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
+export const revalidate = 300;
 export const generateStaticParams = () => guides.map((g) => ({ slug: g.slug }));
 
 export async function generateMetadata({ params }: Props) {
@@ -21,6 +22,7 @@ const anchor = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replac
 export default async function GuidePage({ params }: Props) {
   const g = getGuide((await params).slug);
   if (!g) notFound();
+  const products = await getProducts(), related = g.related.flatMap((s) => products.find((p) => p.slug === s) ?? []);
   const crumbs = [{ label: "Buying guides", href: "/guides" }, { label: g.title }];
   return (
     <>
@@ -44,7 +46,7 @@ export default async function GuidePage({ params }: Props) {
           </article>
         </div>
       </section>
-      <section className="section section--tint"><div className="container"><SectionHead title="Equipment in this guide" /><ProductGrid products={g.related.map((s) => getProduct(s)!)} /></div></section>
+      {related.length > 0 && <section className="section section--tint"><div className="container"><SectionHead title="Equipment in this guide" /><ProductGrid products={related} /></div></section>}
       <CtaBand />
       <JsonLd graph={[breadcrumbLd(crumbs, `/guides/${g.slug}`), { "@type": "Article", headline: g.title, description: g.description, image: abs(`/images/products/${g.image}.jpg`), datePublished: g.published, dateModified: g.published, author: { "@id": orgId }, publisher: { "@id": orgId }, mainEntityOfPage: abs(`/guides/${g.slug}`), inLanguage: "en-NG" }]} />
     </>

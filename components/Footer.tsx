@@ -47,7 +47,7 @@ export default function Footer() {
         </div>
         <div className="footer__bottom">
           <p>© {new Date().getFullYear()} Techmeland</p>
-          <p>Photos are illustrative. The exact model is confirmed in your quotation.</p>
+          <p>Photos and 3D models are illustrative. The exact model is confirmed in your quotation.</p>
         </div>
       </div>
     </footer>

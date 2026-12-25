@@ -4,13 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { categories, productsIn } from "@/lib/data";
+import { useCatalogue } from "@/lib/useCatalogue";
 import { nav } from "@/lib/site";
 import { ButtonLink } from "./Button";
 import Icon from "./Icon";
 import Logo from "./Logo";
 import SearchOverlay from "./SearchOverlay";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
+  const products = useCatalogue();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -72,7 +75,7 @@ export default function Header() {
                           <li key={c.slug}>
                             <Link href={`/categories/${c.slug}`}>
                               <strong>{c.name}</strong>
-                              <span>{productsIn(c.slug).map((p) => p.name).join(", ")}</span>
+                              <span>{productsIn(c.slug, products).map((p) => p.name).join(", ")}</span>
                             </Link>
                           </li>
                         ))}
@@ -95,6 +98,7 @@ export default function Header() {
               <Icon name="search" size={18} />
               <span>Search equipment</span>
             </button>
+            <ThemeToggle />
             <ButtonLink href="/quote" arrow={false} className="header__cta">
               Request a quote
             </ButtonLink>

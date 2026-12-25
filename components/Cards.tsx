@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { getCategory, productImage, productsIn, type Category, type Product } from "@/lib/data";
+import { cutoutImage, getCategory, naira, productImage, type Category, type Product } from "@/lib/data";
 import type { Guide } from "@/lib/guides";
 import Icon from "./Icon";
 import SmartImage from "./SmartImage";
 
-export function CategoryCard({ category }: { category: Category }) {
-  const items = productsIn(category.slug);
+export function CategoryCard({ category, items }: { category: Category; items: Product[] }) {
   return (
     <article className="catcard">
       <div className="catcard__media">
@@ -19,11 +18,11 @@ export function CategoryCard({ category }: { category: Category }) {
   );
 }
 
-export function ProductCard({ product, priority = false, heading: H = "h3" }: { product: Product; priority?: boolean; heading?: "h2" | "h3" }) {
+export function ProductCard({ product, priority = false, cutout = false, heading: H = "h3" }: { product: Product; priority?: boolean; cutout?: boolean; heading?: "h2" | "h3" }) {
   return (
-    <article className="pcard">
+    <article className={`pcard${cutout ? " pcard--cutout" : ""}`}>
       <div className="pcard__media">
-        <SmartImage src={productImage(product)} alt={product.imageAlt} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 390px" position={product.focus} priority={priority} />
+        <SmartImage src={cutout ? cutoutImage(product.slug) : productImage(product)} alt={product.imageAlt} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 390px" position={cutout ? undefined : product.focus} priority={priority} />
       </div>
       <div className="pcard__body">
         <p className="pcard__cat">{getCategory(product.category)?.short}</p>
@@ -32,7 +31,7 @@ export function ProductCard({ product, priority = false, heading: H = "h3" }: { 
         </H>
         <p className="pcard__desc">{product.summary}</p>
         <Link href={`/quote?product=${product.slug}`} className="pcard__quote" rel="nofollow" aria-label={`Request a quote for ${product.name}`}>
-          Get a price
+          {naira(product) ? `${naira(product)} · Get a quote` : "Get a price"}
           <Icon name="arrow" size={16} />
         </Link>
       </div>

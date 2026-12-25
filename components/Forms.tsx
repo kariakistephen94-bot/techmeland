@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { categories, productsIn } from "@/lib/data";
+import { categories, type Product } from "@/lib/data";
 import {
   normalizeContact,
   normalizeQuote,
@@ -93,7 +93,7 @@ function SuccessPanel({ title, result, onReset, children }: { title: string; res
       {result.placeholder && (
         <p className="formstate__dev">
           Development notice: no delivery endpoint is connected yet, so this submission was validated and logged on the
-          server only. Set <code>ENQUIRY_WEBHOOK_URL</code> to route enquiries to your inbox or CRM.
+          server only. See <code>.env.example</code> to connect the dashboard.
         </p>
       )}
       <div className="formstate__actions">
@@ -128,7 +128,10 @@ function focusFirstError(form: HTMLFormElement | null) {
 
 const emptyQuote = { name: "", organization: "", email: "", phone: "", product: "", quantity: "1", requirements: "" };
 
-export function QuoteForm({ defaultProduct = "", compact = false }: { defaultProduct?: string; compact?: boolean }) {
+/** Only what the list needs, so the page doesn't carry the whole catalogue. */
+export type QuoteOption = Pick<Product, "slug" | "name" | "category">;
+
+export function QuoteForm({ products, defaultProduct = "", compact = false }: { products: QuoteOption[]; defaultProduct?: string; compact?: boolean }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState({ ...emptyQuote, product: defaultProduct });
   const [trap, setTrap] = useState("");
@@ -204,15 +207,14 @@ export function QuoteForm({ defaultProduct = "", compact = false }: { defaultPro
           {(p) => (
             <select {...p} value={values.product} onChange={set("product")} required>
               <option value="">Select a product</option>
-              {categories.map((c) => (
-                <optgroup key={c.slug} label={c.name}>
-                  {productsIn(c.slug).map((pr) => (
-                    <option key={pr.slug} value={pr.slug}>
-                      {pr.name}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
+              {[...categories, { slug: "", name: "Other equipment" }].map((c) => {
+                const items = products.filter((pr) => pr.category === c.slug);
+                return items.length > 0 && (
+                  <optgroup key={c.slug} label={c.name}>
+                    {items.map((pr) => <option key={pr.slug} value={pr.slug}>{pr.name}</option>)}
+                  </optgroup>
+                );
+              })}
               <option value="multiple">Several products</option>
               <option value="other">Something not listed</option>
             </select>

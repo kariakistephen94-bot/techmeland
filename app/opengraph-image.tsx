@@ -9,7 +9,7 @@ export const contentType = "image/png";
 export default function OgImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#0B2A20", color: "#fff" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 80, background: "#03130D", color: "#fff" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 44 }}>
           <svg width="72" height="72" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0E6B4A" /><path d="M8 9h16v4.2h-5.9V24h-4.2V13.2H8V9Z" fill="#fff" /><rect x="20.8" y="19.8" width="4.2" height="4.2" rx="1" fill="#A9E2C6" /></svg>
           Techmeland

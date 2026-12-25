@@ -26,9 +26,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, errors, message: "Please check the highlighted fields." }, { status: 422 });
   }
 
-  const result = await deliver("contact", ref, input);
+  const result = await deliver(req, "contact", ref, input);
 
   if (!result.ok) {
+    if (result.reason === "busy") return NextResponse.json({ ok: false, message: "Too many requests. Please wait a few minutes and try again." }, { status: 429 });
     const message =
       result.reason === "unconfigured"
         ? "This form is not switched on yet, so nothing was sent. Please try again later."

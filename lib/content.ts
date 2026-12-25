@@ -271,6 +271,14 @@ export const productCopy: Record<string, ProductCopy> = {
   },
 };
 
+/** For products added in the dashboard that have no entry above yet. */
+export const copyFor = (slug: string, name: string): ProductCopy => productCopy[slug] ?? {
+  term: name,
+  decide: ["What it will be used for, and by whom", "How many you need, and where they will be used", "The space, power supply and accessories it needs", "Whether you want installation, training or servicing"],
+  price: "The model, configuration, accessories, quantity and delivery location all affect the price.",
+  faqs: homeFaqs.slice(0, 2),
+};
+
 export const categoryCopy: Record<string, { term: string; intro: string[]; checks: string[] }> = {
   diagnostic: {
     term: "Diagnostic equipment",

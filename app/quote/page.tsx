@@ -2,7 +2,8 @@ import { QuoteForm } from "@/components/Forms";
 import Icon from "@/components/Icon";
 import { PageHero } from "@/components/Sections";
 import SmartImage from "@/components/SmartImage";
-import { getCategory, getProduct, productImage } from "@/lib/data";
+import { getProducts } from "@/lib/catalogue";
+import { getCategory, productImage } from "@/lib/data";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -13,7 +14,7 @@ type Props = { searchParams: Promise<{ product?: string | string[] }> };
 export default async function QuotePage({ searchParams }: Props) {
   const { product: raw } = await searchParams;
   const slug = Array.isArray(raw) ? raw[0] : raw || "";
-  const product = getProduct(slug);
+  const products = await getProducts(), product = products.find((p) => p.slug === slug);
   const preset = product ? product.slug : slug === "other" || slug === "multiple" ? slug : "";
   return (
     <>
@@ -33,7 +34,7 @@ export default async function QuotePage({ searchParams }: Props) {
             </ul>
             <p className="muted">Asking for a quote does not commit you to buy.</p>
           </div>
-          <div className="panel"><QuoteForm defaultProduct={preset} key={preset} /></div>
+          <div className="panel"><QuoteForm products={products.map(({ slug, name, category }) => ({ slug, name, category }))} defaultProduct={preset} key={preset} /></div>
         </div>
       </section>
     </>

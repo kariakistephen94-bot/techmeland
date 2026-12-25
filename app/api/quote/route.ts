@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getProduct } from "@/lib/data";
+import { findProduct } from "@/lib/catalogue";
 import { deliver, rateLimited, reference, sameOrigin } from "@/lib/enquiries";
 import { normalizeQuote, validateQuote } from "@/lib/validation";
 
@@ -23,20 +23,22 @@ export async function POST(req: Request) {
 
   const input = normalizeQuote(raw);
   const errors = validateQuote(input);
-  if (input.product && !["multiple", "other"].includes(input.product) && !getProduct(input.product)) {
+  const product = await findProduct(input.product);
+  if (input.product && !["multiple", "other"].includes(input.product) && !product) {
     errors.product = "Please choose a product from the list.";
   }
   if (Object.keys(errors).length) {
     return NextResponse.json({ ok: false, errors, message: "Please check the highlighted fields." }, { status: 422 });
   }
 
-  const result = await deliver("quote", ref, {
+  const result = await deliver(req, "quote", ref, {
     ...input,
     quantity: Number(input.quantity),
-    productName: getProduct(input.product)?.name ?? input.product,
+    productName: product?.name ?? input.product,
   });
 
   if (!result.ok) {
+    if (result.reason === "busy") return NextResponse.json({ ok: false, message: "Too many requests. Please wait a few minutes and try again." }, { status: 429 });
     const message =
       result.reason === "unconfigured"
         ? "This form is not switched on yet, so nothing was sent. Please try again later."

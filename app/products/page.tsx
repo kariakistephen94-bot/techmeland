@@ -3,7 +3,7 @@ import { ProductGrid } from "@/components/Cards";
 import JsonLd from "@/components/JsonLd";
 import ProductExplorer, { CategoryNav } from "@/components/ProductExplorer";
 import { CtaBand, PageHero } from "@/components/Sections";
-import { products } from "@/lib/data";
+import { getProducts } from "@/lib/catalogue";
 import { breadcrumbLd, itemListLd, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -13,7 +13,10 @@ export const metadata = pageMeta({
   path: "/products",
 });
 
-export default function ProductsPage() {
+export const revalidate = 300;
+
+export default async function ProductsPage() {
+  const products = await getProducts();
   const crumbs = [{ label: "Products" }];
   return (
     <>
@@ -23,7 +26,7 @@ export default function ProductsPage() {
       <section className="section section--tight">
         <div className="container">
           {/* The fallback is the full catalogue, so the page's HTML always contains every product. */}
-          <Suspense fallback={<ProductGrid products={products} heading="h2" />}><ProductExplorer /></Suspense>
+          <Suspense fallback={<ProductGrid products={products} heading="h2" />}><ProductExplorer products={products} /></Suspense>
         </div>
       </section>
       <CtaBand />

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { categories, products } from "@/lib/data";
+import { categories, type Product } from "@/lib/data";
 import { searchProducts } from "@/lib/search";
 import { ButtonLink } from "./Button";
 import { ProductGrid } from "./Cards";
@@ -22,7 +22,7 @@ export function CategoryNav({ active }: { active?: string }) {
 }
 
 /** Keyword search over the catalogue, mirrored in ?q=. */
-export default function ProductExplorer() {
+export default function ProductExplorer({ products }: { products: Product[] }) {
   const router = useRouter();
   const urlQuery = useSearchParams().get("q") || "";
   const [query, setQuery] = useState(urlQuery);
@@ -35,7 +35,7 @@ export default function ProductExplorer() {
     return () => clearTimeout(t);
   }, [query, urlQuery, router]);
 
-  const results = useMemo(() => searchProducts(products, query), [query]);
+  const results = useMemo(() => searchProducts(products, query), [products, query]);
 
   return (
     <>

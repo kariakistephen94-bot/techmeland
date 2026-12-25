@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { productImage, type Product } from "./data";
 import { site } from "./site";
 
 /** "Hospital bed" -> "Hospital Bed", for page titles. */
 export const titleCase = (s: string) => s.replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/ (And|Of|For) /g, (m) => m.toLowerCase());
 
-export const abs = (path: string) => (path === "/" ? site.url : `${site.url}${path}`);
+export const abs = (path: string) => (path === "/" ? site.url : path.startsWith("https://") ? path : `${site.url}${path}`);
 
 /** Every page's title, description, canonical address and sharing card, in one place. */
 export function pageMeta({ title, description, path, image, type = "website" }: { title: string; description: string; path: string; image?: string; type?: "website" | "article" }): Metadata {
@@ -55,5 +56,18 @@ export const itemListLd = (name: string, items: { name: string; path: string }[]
   "@type": "ItemList",
   name,
   itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: abs(p.path) })),
+});
+
+/** Only for products with a published price: search engines reject a product entry without one. */
+export const productLd = (p: Product, path: string, category?: string) => ({
+  "@type": "Product",
+  name: p.name,
+  description: p.description,
+  image: abs(productImage(p)),
+  url: abs(path),
+  ...(category && { category }),
+  ...(p.brand && { brand: { "@type": "Brand", name: p.brand } }),
+  ...(p.model && { model: p.model }),
+  offers: { "@type": "Offer", url: abs(path), priceCurrency: "NGN", price: p.price, seller: { "@id": orgId } },
 });
 export { orgId };

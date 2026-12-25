@@ -31,6 +31,14 @@ export type Product = {
   imageAlt: string;
   focus?: string;
   featured?: boolean;
+  /** Filled in from the dashboard (lib/catalogue.ts). A price of 0 means "not set". */
+  price?: number;
+  brand?: string;
+  model?: string;
+  warrantyMonths?: number;
+  specs?: { label: string; value: string }[];
+  /** Replaces the usual photo address for products without one in /public/images/products. */
+  photo?: string;
 };
 
 export type Environment = {
@@ -388,11 +396,17 @@ export const environments: Environment[] = [
 ];
 
 /** Product photos are served from our own domain with descriptive file names. */
-export const productImage = (p: Product) => `/images/products/${p.slug}.jpg`;
+export const productImage = (p: Product) => p.photo ?? `/images/products/${p.slug}.jpg`;
+/** "₦1,250,000", or nothing while no price is set. */
+export const naira = (p: Product) => (p.price && p.price > 0 ? `₦${p.price.toLocaleString("en-NG", { maximumFractionDigits: 2 })}` : "");
+/** Products with a background-free photo in /public/images/cutouts, shown on the homepage. */
+export const showcase = ["stereo-microscope", "bedside-patient-monitor", "anaesthesia-workstation"];
+/** Products with a 3D model in lib/models3d.ts, shown at the top of the homepage. The first one also needs its opening picture in /public/images/3d. */
+export const showroom = ["bedside-patient-monitor", "stereo-microscope", "adjustable-hospital-bed"];
+export const cutoutImage = (slug: string) => `/images/cutouts/${slug}.webp`;
 /** Asks for a sensibly sized copy: the originals are several megabytes and time out on slower connections. */
 export const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?w=1400&q=75&fm=jpg&fit=max`;
 
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
-export const productsIn = (slug: string) => products.filter((p) => p.category === slug);
-export const featuredProducts = () => products.filter((p) => p.featured);
+export const productsIn = (slug: string, list = products) => list.filter((p) => p.category === slug);

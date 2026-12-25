@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { categories, getCategory, productImage, products } from "@/lib/data";
+import { categories, getCategory, productImage } from "@/lib/data";
 import { searchProducts } from "@/lib/search";
+import { useCatalogue } from "@/lib/useCatalogue";
 import Icon from "./Icon";
 import SmartImage from "./SmartImage";
 
@@ -12,6 +13,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
+  const products = useCatalogue(open);
 
   useEffect(() => {
     if (!open) {
@@ -24,7 +26,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
     return () => clearTimeout(t);
   }, [open]);
 
-  const results = useMemo(() => (query.trim() ? searchProducts(products, query).slice(0, 6) : []), [query]);
+  const results = useMemo(() => (query.trim() ? searchProducts(products, query).slice(0, 6) : []), [products, query]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
