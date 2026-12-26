@@ -7,7 +7,7 @@ import { callSupabase, supabaseConfig } from "./supabase";
 /**
  * The catalogue visitors see: lib/data.ts with the dashboard's products laid over it.
  *
- * Dashboard values win where they are filled in. Photos and search copy stay local. A product marked discontinued (or
+ * Dashboard values win where they are filled in. So does an uploaded photo; the others and the search copy stay local. A product marked discontinued (or
  * deleted) in the dashboard disappears; one that exists only in the dashboard is added. Refreshed about every 5 minutes.
  * If Supabase is not set up, slow or down, the last good copy is used, or lib/data.ts when there is none.
  */
@@ -15,11 +15,8 @@ const PLACEHOLDER = "/images/placeholder.svg";
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 
-/** Only photos next.config.mjs lets the image optimiser fetch. The dashboard's own /products/… paths don't exist here. */
-function photo(image: string) {
-  const store = `${supabaseConfig()?.url}/storage/v1/object/public/`;
-  return image.startsWith(store) ? image : PLACEHOLDER;
-}
+/** A photo uploaded in the dashboard: the only ones next.config.mjs lets the image optimiser fetch. Its own /products/… paths don't exist here. */
+const uploaded = (image: string) => image.startsWith(`${supabaseConfig()?.url}/storage/v1/object/public/`);
 
 function merge(rows: unknown[]): Product[] {
   const seen = new Set<string>(), out: Product[] = [];
@@ -32,8 +29,10 @@ function merge(rows: unknown[]): Product[] {
     const summary = text(row.summary) || base?.summary || "Ask us for suitable models, specifications and a price.";
     const uses = list(row.uses).map(text).filter(Boolean);
     const specs = (list(row.specs) as Record<string, unknown>[]).map((s) => ({ label: text(s?.label), value: text(s?.value) })).filter((s) => s.label && s.value);
+    const photos = [...new Set([row.image, ...list(row.photos)].map(text))].filter(uploaded);
     out.push({
-      ...(base ?? { image: "", imageAlt: "", photo: photo(text(row.image)) }),
+      ...(base ?? { image: "", imageAlt: name, photo: PLACEHOLDER }),
+      ...(photos.length > 0 && { photo: photos[0], photos, imageAlt: name, focus: undefined }),
       slug, name, category, summary,
       description: text(row.description) || base?.description || summary,
       applications: uses.length ? uses : base?.applications ?? [],

@@ -39,6 +39,8 @@ export type Product = {
   specs?: { label: string; value: string }[];
   /** Replaces the usual photo address for products without one in /public/images/products. */
   photo?: string;
+  /** All photos uploaded in the dashboard, the main one first. */
+  photos?: string[];
 };
 
 export type Environment = {
@@ -397,6 +399,7 @@ export const environments: Environment[] = [
 
 /** Product photos are served from our own domain with descriptive file names. */
 export const productImage = (p: Product) => p.photo ?? `/images/products/${p.slug}.jpg`;
+export const productImages = (p: Product) => (p.photos?.length ? p.photos : [productImage(p)]);
 /** "₦1,250,000", or nothing while no price is set. */
 export const naira = (p: Product) => (p.price && p.price > 0 ? `₦${p.price.toLocaleString("en-NG", { maximumFractionDigits: 2 })}` : "");
 /** Asks for a sensibly sized copy: the originals are several megabytes and time out on slower connections. */

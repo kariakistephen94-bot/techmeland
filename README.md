@@ -41,7 +41,7 @@ Changes to a product in the dashboard show on the website within 5 to 10 minutes
 
 - **A price above 0 is shown to everyone.** At 0 the website says "Get a price". The dashboard asks for a selling price whenever you save a product, so saving one publishes its price.
 - Marking a product discontinued, or deleting it, removes it from the website.
-- A new product gets its own page with general buying advice and a "Photo to follow" picture. To add a photo and tailored text, give it an entry in `lib/data.ts` and `lib/content.ts` and a photo at `public/images/products/<slug>.jpg`.
+- A new product gets its own page with general buying advice and a "Photo to follow" picture. A photo uploaded in the dashboard replaces it, and the built-in photos too. For tailored text, give it an entry in `lib/data.ts` and `lib/content.ts`.
 - Cost, stock, supplier and SKU never leave the database.
 - If Supabase can't be reached, visitors see the last copy, or the built-in catalogue.
 
@@ -49,7 +49,7 @@ Changes to a product in the dashboard show on the website within 5 to 10 minutes
 
 1. Connect the dashboard (above). Every variable is explained in `.env.example`.
 2. Fill in phone, WhatsApp, email, address, hours and social links in `lib/site.ts`. Empty ones are not shown.
-3. Replace the placeholder products (in the dashboard, or `lib/data.ts`) and photos in `public/images/products/<slug>.jpg`.
+3. Replace the placeholder products and their photos in the dashboard (or in `lib/data.ts` and `public/images/products/<slug>.jpg`).
 4. Have someone technical review `lib/content.ts` and `lib/guides.ts`. They are general buying guidance.
 5. Submit `/sitemap.xml` in Google Search Console.
 

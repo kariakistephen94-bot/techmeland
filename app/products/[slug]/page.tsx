@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/Button";
 import { ProductGrid } from "@/components/Cards";
 import { QuoteForm } from "@/components/Forms";
+import Gallery from "@/components/Gallery";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import { Breadcrumbs, FaqList, SectionHead, WhatsAppLink } from "@/components/Sections";
-import SmartImage from "@/components/SmartImage";
 import { findProduct, getProducts, hasPhoto } from "@/lib/catalogue";
 import { copyFor } from "@/lib/content";
-import { getCategory, naira, productImage } from "@/lib/data";
+import { getCategory, naira, productImage, productImages } from "@/lib/data";
 import { guides } from "@/lib/guides";
 import { breadcrumbLd, pageMeta, productLd, titleCase } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -53,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
           <Breadcrumbs crumbs={crumbs} />
           <div className="pdp__grid">
             <figure className="pdp__media">
-              <div className="pdp__image"><SmartImage src={productImage(product)} alt={product.imageAlt} sizes="(max-width: 960px) 92vw, 640px" priority position={product.focus} /></div>
+              <Gallery photos={productImages(product)} alt={product.imageAlt} position={product.focus} />
               <figcaption>{hasPhoto(product) ? "Illustrative photo. The model supplied may look different." : "Photo to follow."}</figcaption>
             </figure>
             <div>

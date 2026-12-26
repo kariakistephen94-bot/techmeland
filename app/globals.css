@@ -275,6 +275,9 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 .pdp__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .pdp__media { position: sticky; top: calc(var(--header-h) + 16px); }
 .pdp__image { position: relative; aspect-ratio: 1; max-height: 620px; width: 100%; border-radius: var(--r-lg); overflow: hidden; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.thumbs button { position: relative; display: block; width: 72px; height: 72px; border-radius: var(--r-sm); overflow: hidden; }
+.thumbs [aria-pressed="true"] { box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--accent); }
 .pdp figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
 .pdp .lead { margin-top: 16px; }
 .pdp .actions { margin-top: 26px; }

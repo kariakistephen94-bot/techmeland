@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { productImage, type Product } from "./data";
+import { productImages, type Product } from "./data";
 import { site } from "./site";
 
 /** "Hospital bed" -> "Hospital Bed", for page titles. */
@@ -63,7 +63,7 @@ export const productLd = (p: Product, path: string, category?: string) => ({
   "@type": "Product",
   name: p.name,
   description: p.description,
-  image: abs(productImage(p)),
+  image: productImages(p).map(abs),
   url: abs(path),
   ...(category && { category }),
   ...(p.brand && { brand: { "@type": "Brand", name: p.brand } }),
