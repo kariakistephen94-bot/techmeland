@@ -23,7 +23,10 @@ export const revalidate = 300;
 
 export default async function HomePage() {
   const products = await getProducts();
-  const heroTiles = ["bedside-patient-monitor", "stereo-microscope"].flatMap((s) => products.find((p) => p.slug === s) ?? []);
+  const heroTiles = [["bedside-patient-monitor", "Patient monitor"], ["stereo-microscope", "Microscope"]].flatMap(([slug, label]) => {
+    const product = products.find((p) => p.slug === slug);
+    return product ? [{ ...product, label }] : [];
+  });
   return (
     <>
       <section className="hero">
@@ -45,7 +48,7 @@ export default async function HomePage() {
             {heroTiles.map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} className="tile">
                 <SmartImage src={productImage(p)} alt={p.imageAlt} sizes="(max-width: 960px) 45vw, 290px" position={p.focus} priority />
-                <span>{p.name}</span>
+                <span>{p.label}</span>
               </Link>
             ))}
           </div>
@@ -54,16 +57,14 @@ export default async function HomePage() {
 
       <section className="section" id="categories">
         <div className="container">
-          <SectionHead title="Shop by department" link={{ href: "/products", label: "See all equipment" }} />
+          <SectionHead title="Shop by department" link={{ href: "/products", label: "See all" }} />
           <div className="catgrid">{categories.map((c) => <CategoryCard key={c.slug} category={c} items={productsIn(c.slug, products)} />)}</div>
         </div>
       </section>
 
       <section className="section section--tint">
         <div className="container">
-          <SectionHead title="Popular equipment" link={{ href: "/products", label: "Browse the catalogue" }}>
-            Each page covers what to decide before ordering and what affects the price.
-          </SectionHead>
+          <SectionHead title="Popular equipment" link={{ href: "/products", label: "See all" }} />
           <ProductGrid products={products.filter((p) => p.featured)} />
         </div>
       </section>
@@ -74,10 +75,12 @@ export default async function HomePage() {
           <div className="facilities">
             {environments.map((e) => (
               <article key={e.key} className="facility">
-                <div className="facility__media"><SmartImage id={e.image} alt={e.imageAlt} sizes="(max-width: 700px) 92vw, 600px" /></div>
-                <h3>{e.name}</h3>
-                <p>{e.description}</p>
-                <ul>{e.categories.map((c) => <li key={c}><Link href={`/categories/${c}`}>{getCategory(c)!.name}</Link></li>)}</ul>
+                <div className="facility__media"><SmartImage id={e.image} alt={e.imageAlt} sizes="(max-width: 700px) 112px, 600px" /></div>
+                <div>
+                  <h3>{e.name}</h3>
+                  <p>{e.description}</p>
+                  <ul>{e.categories.map((c) => <li key={c}><Link href={`/categories/${c}`}>{getCategory(c)!.short}</Link></li>)}</ul>
+                </div>
               </article>
             ))}
           </div>
@@ -93,8 +96,8 @@ export default async function HomePage() {
 
       <section className="section">
         <div className="container">
-          <SectionHead title="Buying guides" link={{ href: "/guides", label: "All guides" }} />
-          <div className="pgrid">{guides.map((g) => <GuideCard key={g.slug} guide={g} />)}</div>
+          <SectionHead title="Buying guides" link={{ href: "/guides", label: "See all" }} />
+          <div className="pgrid guides">{guides.map((g) => <GuideCard key={g.slug} guide={g} />)}</div>
         </div>
       </section>
 

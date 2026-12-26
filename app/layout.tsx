@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd } from "@/lib/seo";
+import { themeScript } from "@/lib/theme";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -18,11 +19,14 @@ export const metadata: Metadata = {
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
-export const viewport: Viewport = { themeColor: "#0E6B4A", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" className={sans.variable} data-scroll-behavior="smooth">
+    <html lang="en-NG" className={sans.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

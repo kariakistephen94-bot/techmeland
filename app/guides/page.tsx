@@ -12,7 +12,7 @@ export default function GuidesPage() {
   return (
     <>
       <PageHero title="Buying guides" lead="Plain advice on choosing equipment that suits your patients, your rooms and your power supply." crumbs={crumbs} />
-      <section className="section section--tight"><div className="container pgrid">{guides.map((g) => <GuideCard key={g.slug} guide={g} heading="h2" />)}</div></section>
+      <section className="section section--tight"><div className="container pgrid guides">{guides.map((g) => <GuideCard key={g.slug} guide={g} heading="h2" />)}</div></section>
       <CtaBand />
       <JsonLd graph={[breadcrumbLd(crumbs, "/guides")]} />
     </>

@@ -22,7 +22,7 @@ export function ProductCard({ product, priority = false, heading: H = "h3" }: { 
   return (
     <article className="pcard">
       <div className="pcard__media">
-        <SmartImage src={productImage(product)} alt={product.imageAlt} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 390px" position={product.focus} priority={priority} />
+        <SmartImage src={productImage(product)} alt={product.imageAlt} sizes="(max-width: 1100px) 46vw, 390px" position={product.focus} priority={priority} />
       </div>
       <div className="pcard__body">
         <p className="pcard__cat">{getCategory(product.category)?.short}</p>

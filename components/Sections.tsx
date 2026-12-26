@@ -13,7 +13,7 @@ export function SectionHead({ title, children, link }: { title: ReactNode; child
         <h2 className="h2">{title}</h2>
         {children && <p className="sechead__text">{children}</p>}
       </div>
-      {link && <TextLink href={link.href}>{link.label}</TextLink>}
+      {link && <TextLink href={link.href}>{link.label}{link.label === "See all" && <span className="sr-only">: {title}</span>}</TextLink>}
     </div>
   );
 }
