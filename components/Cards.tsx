@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cutoutImage, getCategory, naira, productImage, type Category, type Product } from "@/lib/data";
+import { getCategory, naira, productImage, type Category, type Product } from "@/lib/data";
 import type { Guide } from "@/lib/guides";
 import Icon from "./Icon";
 import SmartImage from "./SmartImage";
@@ -18,11 +18,11 @@ export function CategoryCard({ category, items }: { category: Category; items: P
   );
 }
 
-export function ProductCard({ product, priority = false, cutout = false, heading: H = "h3" }: { product: Product; priority?: boolean; cutout?: boolean; heading?: "h2" | "h3" }) {
+export function ProductCard({ product, priority = false, heading: H = "h3" }: { product: Product; priority?: boolean; heading?: "h2" | "h3" }) {
   return (
-    <article className={`pcard${cutout ? " pcard--cutout" : ""}`}>
+    <article className="pcard">
       <div className="pcard__media">
-        <SmartImage src={cutout ? cutoutImage(product.slug) : productImage(product)} alt={product.imageAlt} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 390px" position={cutout ? undefined : product.focus} priority={priority} />
+        <SmartImage src={productImage(product)} alt={product.imageAlt} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 390px" position={product.focus} priority={priority} />
       </div>
       <div className="pcard__body">
         <p className="pcard__cat">{getCategory(product.category)?.short}</p>

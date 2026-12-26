@@ -48,8 +48,7 @@ Changes to a product in the dashboard show on the website within 5 to 10 minutes
 ## Before going live
 
 1. Connect the dashboard (above). Every variable is explained in `.env.example`.
-2. Fill in phone, WhatsApp, email, address, hours and social links in `lib/site.ts`. Empty ones are not shown. Real customer comments go in `testimonials` in the same file; the homepage shows them once there is at least one.
-   Homepage product photos without a background live in `public/images/cutouts` and are listed in `showcase` in `lib/data.ts`.
+2. Fill in phone, WhatsApp, email, address, hours and social links in `lib/site.ts`. Empty ones are not shown.
 3. Replace the placeholder products (in the dashboard, or `lib/data.ts`) and photos in `public/images/products/<slug>.jpg`.
 4. Have someone technical review `lib/content.ts` and `lib/guides.ts`. They are general buying guidance.
 5. Submit `/sitemap.xml` in Google Search Console.
@@ -64,7 +63,6 @@ Changes to a product in the dashboard show on the website within 5 to 10 minutes
 | Products from the dashboard | `lib/catalogue.ts`, `lib/supabase.ts` |
 | Buying advice, questions, search terms | `lib/content.ts` |
 | Guides | `lib/guides.ts` |
-| 3D show on the homepage | `lib/models3d.ts` (the models), `lib/stage3d.ts`, `components/Hero3D.tsx` |
 | Titles, descriptions, structured data | `lib/seo.ts` |
 | Form delivery | `lib/enquiries.ts` |
 

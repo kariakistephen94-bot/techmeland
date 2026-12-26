@@ -39,12 +39,6 @@ export const site = {
   ],
 };
 
-/**
- * Real customer comments, used with their permission. The homepage section
- * appears as soon as there is one here, and stays hidden while the list is empty.
- */
-export const testimonials: { quote: string; name: string; role: string }[] = [];
-
 export const nav = [
   { label: "Products", href: "/products" },
   { label: "Categories", href: "/categories" },

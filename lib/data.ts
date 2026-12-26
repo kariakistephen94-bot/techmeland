@@ -399,11 +399,6 @@ export const environments: Environment[] = [
 export const productImage = (p: Product) => p.photo ?? `/images/products/${p.slug}.jpg`;
 /** "₦1,250,000", or nothing while no price is set. */
 export const naira = (p: Product) => (p.price && p.price > 0 ? `₦${p.price.toLocaleString("en-NG", { maximumFractionDigits: 2 })}` : "");
-/** Products with a background-free photo in /public/images/cutouts, shown on the homepage. */
-export const showcase = ["stereo-microscope", "bedside-patient-monitor", "anaesthesia-workstation"];
-/** Products with a 3D model in lib/models3d.ts, shown at the top of the homepage. The first one also needs its opening picture in /public/images/3d. */
-export const showroom = ["bedside-patient-monitor", "stereo-microscope", "adjustable-hospital-bed"];
-export const cutoutImage = (slug: string) => `/images/cutouts/${slug}.webp`;
 /** Asks for a sensibly sized copy: the originals are several megabytes and time out on slower connections. */
 export const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?w=1400&q=75&fm=jpg&fit=max`;
 

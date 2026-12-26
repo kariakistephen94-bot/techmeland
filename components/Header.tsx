@@ -10,7 +10,6 @@ import { ButtonLink } from "./Button";
 import Icon from "./Icon";
 import Logo from "./Logo";
 import SearchOverlay from "./SearchOverlay";
-import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
   const products = useCatalogue();
@@ -98,7 +97,6 @@ export default function Header() {
               <Icon name="search" size={18} />
               <span>Search equipment</span>
             </button>
-            <ThemeToggle />
             <ButtonLink href="/quote" arrow={false} className="header__cta">
               Request a quote
             </ButtonLink>
