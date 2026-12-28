@@ -6,6 +6,7 @@ import { QuoteForm } from "@/components/Forms";
 import Gallery from "@/components/Gallery";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
+import StickyQuote from "@/components/StickyQuote";
 import { Breadcrumbs, FaqList, SectionHead, WhatsAppLink } from "@/components/Sections";
 import { findProduct, getProducts, hasPhoto } from "@/lib/catalogue";
 import { copyFor } from "@/lib/content";
@@ -122,6 +123,7 @@ export default async function ProductPage({ params }: Props) {
           <ProductGrid products={related} />
         </div>
       </section>
+      <StickyQuote name={product.name} label={price ? "Request a quote" : "Get a price"} />
       <JsonLd graph={[breadcrumbLd(crumbs, `/products/${slug}`), ...(price ? [productLd(product, `/products/${slug}`, category?.name)] : [])]} />
     </>
   );

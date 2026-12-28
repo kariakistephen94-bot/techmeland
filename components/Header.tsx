@@ -94,7 +94,7 @@ export default function Header() {
           </nav>
 
           <div className="header__actions">
-            <button type="button" className="searchbtn" onClick={() => setSearchOpen(true)} aria-label="Search products">
+            <button type="button" className="searchbtn" onClick={() => { setMenuOpen(false); setSearchOpen(true); }} aria-label="Search products">
               <Icon name="search" size={18} />
               <span>Search equipment</span>
             </button>

@@ -43,7 +43,7 @@ export default function ProductExplorer({ products }: { products: Product[] }) {
         <label className="searchbox">
           <span className="sr-only">Search products</span>
           <Icon name="search" />
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or use, e.g. oxygen" autoComplete="off" />
+          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search by name or use" autoComplete="off" />
           {query && <button type="button" onClick={() => setQuery("")} aria-label="Clear search"><Icon name="close" size={16} /></button>}
         </label>
         <p role="status">{results.length} {results.length === 1 ? "product" : "products"}</p>

@@ -14,7 +14,7 @@ export default function ContactPage() {
     <>
       <PageHero title="Contact us" lead="Ask about equipment, a project you are planning, or an order you have placed." crumbs={crumbs} />
       <section className="section section--tight">
-        <div className="container enquiry">
+        <div className="container enquiry enquiry--formfirst">
           <div className="stack">
             {details.length > 0 && <ul className="details">{details.map((d) => <li key={d.label}><Icon name={d.icon} size={20} /><div><span>{d.label}</span>{d.href ? <a href={d.href}>{d.value}</a> : <strong>{d.value}</strong>}</div></li>)}</ul>}
             <WhatsAppLink />

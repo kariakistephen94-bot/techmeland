@@ -20,7 +20,7 @@ export default async function QuotePage({ searchParams }: Props) {
     <>
       <PageHero title="Request a quote" lead="Tell us what you need and where it is going. We will reply with options and a written quotation." crumbs={[{ label: "Request a quote" }]} />
       <section className="section section--tight">
-        <div className="container enquiry">
+        <div className="container enquiry enquiry--formfirst">
           <div className="stack">
             {product && (
               <div className="selected">

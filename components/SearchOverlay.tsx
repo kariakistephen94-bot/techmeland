@@ -47,7 +47,7 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search equipment, e.g. patient monitor"
+              placeholder="Search equipment"
               aria-label="Search equipment"
               autoComplete="off"
             />
