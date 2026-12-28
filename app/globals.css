@@ -128,10 +128,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .header.is-scrolled { background: color-mix(in srgb, var(--canvas) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: var(--line); }
 .header.is-open { background: var(--canvas); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .header__inner { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); height: var(--header-h); }
-.logo { display: inline-flex; flex: none; color: var(--ink); }
+.logo { display: inline-flex; flex: none; color: #000; }
+[data-theme="dark"] .logo, .logo.logo--inverse { color: #fff; }
 .logo svg { width: auto; height: 46px; aspect-ratio: 568 / 232; }
 .logo__mark { fill: var(--lime); }
-.logo--inverse, .logo--inverse .logo__mark { color: #fff; fill: #fff; }
 .logo--inverse svg { height: 60px; }
 .header__nav > ul { display: flex; gap: clamp(2px, 0.6vw, 10px); }
 .header__nav > ul > li { position: relative; }
